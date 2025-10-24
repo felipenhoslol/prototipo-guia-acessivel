@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protótipo - Guia Acessível</title>
+    <!-- Link para o Font Awesome para ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-screen" id="screen-profile">
+        <div class="logo-icon">
+            <i class="fas fa-wheelchair"></i> <!-- Ícone de cadeira de rodas -->
+        </div>
+        <h2>Bem-vindo ao<br>Guia Acessível</h2>
+        <p>Para começar, selecione seu perfil de acessibilidade para podermos traçar as melhores rotas.</p>
+        <button class="secondary" onclick="selectProfile('cadeirante')">
+            <i class="fas fa-wheelchair button-icon"></i>
+            Cadeirante / Mobilidade Reduzida
+        </button>
+        <button class="secondary" onclick="selectProfile('visual')">
+            <i class="fas fa-eye button-icon"></i>
+            Deficiência Visual
+        </button>
+    </div>
+
+    <div class="app-screen hidden" id="screen-map">
+        <h3>Olá! :D</h3>
+        <p>Para onde vamos?</p>
+        <input type="text" placeholder="Digite seu destino...">
+        <button class="primary" onclick="findRoute()">Buscar Rota Acessível</button>
+        <button class="secondary" onclick="showScreen('screen-report')">
+            <i class="fas fa-flag button-icon"></i> Reportar Obstáculo
+        </button>
+        <button class="tertiary" onclick="showScreen('screen-profile')">
+            Voltar (Trocar Perfil)
+        </button>
+    </div>
+
+    <div class="app-screen hidden" id="screen-route">
+        <h3>Rota Acessível Encontrada!</h3>
+        <p>Comparamos a rota padrão com a nossa rota 100% acessível.</p>
+        
+        <div class="card route-option">
+            <strong>Rota Padrão (App comum)</strong>
+            <p>1.2km - 10 min</p>
+            <span class="warning"><i class="fas fa-exclamation-triangle"></i> Inacessível (Contém escadas)</span>
+        </div>
+        <div class="card route-option accessible">
+            <strong>Rota Acessível (Recomendada)</strong>
+            <p>1.5km - 15 min</p>
+            <span class="success"><i class="fas fa-check-circle"></i> 100% Acessível (Rampas e piso tátil)</span>
+        </div>
+        
+        <button class="primary hidden" id="btn-activate-guide" onclick="showScreen('screen-guide')">
+            Ativar Modo Guia (Voz e Vibração)
+        </button>
+        <button class="tertiary" onclick="showScreen('screen-map')">Voltar ao Mapa</button>
+    </div>
+
+    <div class="app-screen hidden" id="screen-report">
+        <h3>Reportar Obstáculo</h3>
+        <p>Ajude a comunidade a mapear a cidade. Nossa IA irá analisar a imagem.</p>
+        <button class="secondary" onclick="simulatePhoto()">
+            <i class="fas fa-camera button-icon"></i> Tirar Foto (Simulado)
+        </button>
+        
+        <div id="photo-feedback" class="card hidden">
+            <p>Analisando imagem com <strong>IA (Machine Learning)</strong>...</p>
+            <div class="loader hidden" id="loader"></div>
+            <p class="success" id="ml-result"></p>
+        </div>
+        
+        <button class="primary hidden" id="btn-submit-report" onclick="submitReport()">Enviar Reporte</button>
+        <button class="tertiary" onclick="showScreen('screen-map')">Voltar</button>
+    </div>
+
+    <div class="app-screen hidden" id="screen-guide">
+        <h2>MODO GUIA ATIVADO</h2>
+        <p>(Simulação de IoT - Voz e Vibração)</p>
+        
+        <div class="card guide-box">
+            <p><strong>Próxima instrução:</strong></p>
+            <h3><i class="fas fa-directions"></i> Vire à direita em 3 passos.</h3>
+            <p>(Celular vibrará 1 vez)</p>
+        </div>
+        <div class="card guide-box">
+            <p><strong>Alerta:</strong></p>
+            <h3><i class="fas fa-braille"></i> Piso tátil detectado.</h3>
+        </div>
+        
+        <button class="danger" onclick="showScreen('screen-route')">Desativar Modo Guia</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
