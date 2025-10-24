@@ -1,21 +1,32 @@
-/* --- Configurações Globais e Paleta de Cores --- */
 :root {
-    /* Uma paleta de cores azulada mais refinada */
-    --primary-blue: #3A7DCA;     /* Um azul mais profundo e profissional */
-    --light-blue-bg: #F4F8FC;    /* Um fundo quase branco, com leve tom azulado */
+    /* Tema Claro */
+    --primary-blue: #3A7DCA;
+    --light-blue-bg: #F4F8FC;
     --white: #FFFFFF;
-    
-    /* Textos com tons de cinza-azulado, menos "duros" que preto */
-    --dark-text: #1A202C;        /* Para títulos */
-    --light-text: #5A677B;       /* Para parágrafos */
-    
+    --dark-text: #1A202C;
+    --light-text: #5A677B;
+    --border-color: #E2E8F0;
+    --logo-bg: #eaf2fa;
+    --card-accessible-bg: #F6FCF8;
+    --card-accessible-border: #a3d9b1;
+
     /* Cores de feedback */
     --success: #28a745;
     --warning: #ff9500;
     --danger: #dc3545;
-    
-    /* Bordas */
-    --border-color: #E2E8F0;
+}
+
+/* --- Paleta de Cores (Tema Escuro) --- */
+body.dark-theme {
+    --primary-blue: #64B5F6;     /* Azul mais claro para contraste no escuro */
+    --light-blue-bg: #1A1A2E;    /* Fundo escuro */
+    --white: #2C2C3E;            /* Cor de fundo para elementos claros no tema escuro */
+    --dark-text: #E0E0E0;        /* Texto claro */
+    --light-text: #A0A0A0;       /* Texto cinza claro */
+    --border-color: #3A3A4A;     /* Borda escura */
+    --logo-bg: #222233;          /* Fundo do logo escuro */
+    --card-accessible-bg: #2A3A2E; /* Fundo do card acessível escuro */
+    --card-accessible-border: #4A6A50; /* Borda do card acessível escuro */
 }
 
 /* --- Reset Básico e Fontes --- */
@@ -23,14 +34,14 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    /* Usa a fonte nativa do dispositivo. É limpo e rápido. */
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
 body {
     background-color: var(--light-blue-bg);
     color: var(--dark-text);
-    -webkit-font-smoothing: antialiased; /* Deixa a fonte mais suave */
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Transição suave para o tema */
 }
 
 .hidden {
@@ -40,20 +51,56 @@ body {
 /* --- Estrutura da Tela (Cheia) --- */
 .app-screen {
     min-height: 100vh;
-    padding: 30px 25px; /* Mais "respiro" nas laterais e topo */
+    padding: 30px 25px;
     display: flex;
     flex-direction: column;
-    /* Adiciona um espaço automático entre os elementos */
     gap: 15px; 
+    position: relative; /* Mantido para posicionar o botão de tema */
 }
+
+/* --- Botão de Tema Escuro --- */
+.theme-toggle {
+    position: absolute;
+    top: 25px;   /* Aumentei um pouco o top */
+    right: 25px; /* Aumentei um pouco o right */
+    background-color: transparent;
+    border: none;
+    font-size: 1.8rem; /* Aumentei o tamanho da fonte para o ícone */
+    color: var(--light-text);
+    cursor: pointer;
+    padding: 10px; /* Aumentei o padding para uma área de clique maior */
+    transition: color 0.3s ease;
+    z-index: 10; /* Garante que ele fique acima de outros elementos, como o logo */
+}
+.theme-toggle:hover {
+    color: var(--dark-text);
+}
+/* Ícone do sol para tema claro, ícone da lua para tema escuro */
+.theme-toggle .fa-sun {
+    color: var(--warning); /* Cor amarela para o sol */
+}
+.theme-toggle .fa-moon {
+    color: var(--light-text);
+}
+body.dark-theme .theme-toggle .fa-moon {
+    display: none; /* Esconde a lua no tema escuro */
+}
+body.dark-theme .theme-toggle .fa-sun {
+    display: inline-block; /* Mostra o sol no tema escuro */
+}
+.theme-toggle .fa-sun {
+    display: none; /* Esconde o sol no tema claro por padrão */
+}
+
 
 /* --- Tipografia e Elementos Visuais --- */
 .app-screen h2 {
-    font-size: 2.0rem;   /* Um pouco menor, mais elegante */
+    font-size: 2.0rem;
     font-weight: 700;
     line-height: 1.3;
     margin-bottom: 5px;
-    text-align: center; /* Centraliza o título */
+    text-align: center;
+    margin-top: 60px; /* Adicionado margem superior para o título não bater no botão */
 }
 
 .app-screen h3 {
@@ -64,11 +111,11 @@ body {
 }
 
 .app-screen p {
-    font-size: 1.0rem; /* Padroniza o tamanho */
-    line-height: 1.6; /* Mais espaço entre linhas para leitura */
+    font-size: 1.0rem;
+    line-height: 1.6;
     color: var(--light-text);
     margin-bottom: 10px;
-    text-align: center; /* Centraliza os parágrafos */
+    text-align: center;
 }
 
 .logo-icon {
@@ -76,23 +123,26 @@ body {
     text-align: center;
     margin: 10px 0;
     color: var(--primary-blue);
-    background-color: #eaf2fa; /* Fundo leve para o ícone */
+    background-color: var(--logo-bg);
     width: 70px;
     height: 70px;
     border-radius: 16px;
-    line-height: 70px; /* Centraliza o ícone verticalmente */
-    align-self: center; /* Centraliza o elemento no flex container */
-    display: flex; /* Adiciona flexbox para centralizar o ícone */
+    line-height: 70px;
+    align-self: center;
+    display: flex;
     justify-content: center;
     align-items: center;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-top: 30px; /* Empurra o logo um pouco para baixo para não conflitar com o botão */
 }
+
 
 /* --- Botões (Hierarquia Clara) --- */
 button {
     font-size: 1.0rem;
     padding: 16px;
-    border-radius: 10px; /* Bordas um pouco menos arredondadas */
-    border: 1px solid transparent; /* Define uma borda base */
+    border-radius: 10px;
+    border: 1px solid transparent;
     cursor: pointer;
     font-weight: 600;
     display: flex;
@@ -110,31 +160,38 @@ button:active {
 /* Botão Primário (Ação principal) */
 button.primary {
     background-color: var(--primary-blue);
-    color: var(--white);
+    color: var(--white); /* Botão primário com texto branco ou claro */
     border-color: var(--primary-blue);
-    /* Sombra sutil, na cor do próprio botão */
     box-shadow: 0 4px 12px rgba(58, 125, 202, 0.2);
 }
+body.dark-theme button.primary { /* Ajuste para tema escuro */
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.2);
+}
+
 button.primary:hover {
-    background-color: #2c64a0; /* Tom mais escuro ao passar o mouse */
+    background-color: #2c64a0;
     box-shadow: 0 2px 8px rgba(58, 125, 202, 0.15);
 }
+body.dark-theme button.primary:hover {
+    background-color: #4CAF50; /* Um verde mais vibrante para hover no escuro, ou azul mais claro */
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.15);
+}
+
 
 /* Botão Secundário (Ação alternativa) */
 button.secondary {
     background-color: var(--white);
     color: var(--primary-blue);
     border-color: var(--border-color);
-    justify-content: flex-start; /* Alinha o texto e ícone à esquerda */
+    justify-content: flex-start;
     text-align: left;
 }
 button.secondary:hover {
     border-color: var(--primary-blue);
-    /* Efeito sutil de "brilho" ao redor */
     box-shadow: 0 0 0 3px rgba(58, 125, 202, 0.1);
 }
 .button-icon {
-    font-size: 1.2rem; /* Tamanho dos ícones nos botões */
+    font-size: 1.2rem;
     margin-right: 5px;
 }
 
@@ -166,7 +223,6 @@ input[type="text"] {
     background-color: var(--white);
     color: var(--dark-text);
 }
-/* Efeito de foco sutil */
 input[type="text"]:focus {
     border-color: var(--primary-blue);
     box-shadow: 0 0 0 3px rgba(58, 125, 202, 0.1);
@@ -175,16 +231,20 @@ input[type="text"]:focus {
 
 /* --- Cards (Rotas, Reportes) --- */
 .card {
-    background-color: var(--white);
+    background-color: var(--white); /* Usa variável */
     border-radius: 12px;
     padding: 20px;
-    border: 1px solid var(--border-color);
-    /* Sombra muito sutil e levemente azulada */
+    border: 1px solid var(--border-color); /* Usa variável */
     box-shadow: 0 4px 12px rgba(58, 125, 202, 0.08);
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
+body.dark-theme .card {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); /* Sombra mais escura para o tema escuro */
+}
+
 .card p {
     margin-bottom: 5px;
-    text-align: left; /* Garante que o texto dentro do card não centralize */
+    text-align: left;
 }
 
 .route-option strong {
@@ -200,18 +260,18 @@ input[type="text"]:focus {
     font-weight: 600;
 }
 .route-option.accessible {
-    background-color: #F6FCF8; /* Fundo verde bem claro */
-    border-color: #a3d9b1;
+    background-color: var(--card-accessible-bg); /* Usa variável */
+    border-color: var(--card-accessible-border); /* Usa variável */
 }
 
 /* --- Tela de Reporte (IA/ML) --- */
 #photo-feedback {
     text-align: center;
     border-style: dashed;
-    background-color: #F9FBFE;
+    background-color: var(--logo-bg); /* Reutiliza cor de fundo leve */
 }
 .loader {
-    border: 4px solid #f3f3f3;
+    border: 4px solid var(--border-color); /* Ajusta a cor da borda do loader */
     border-top: 4px solid var(--primary-blue);
     border-radius: 50%;
     width: 30px;
@@ -226,7 +286,7 @@ input[type="text"]:focus {
 
 /* --- Tela Modo Guia (IoT) --- */
 #screen-guide {
-    background-color: #1c1c1e;
+    background-color: #1c1c1e; /* Mantido escuro como base */
     color: #fff;
     justify-content: center;
 }
@@ -235,7 +295,7 @@ input[type="text"]:focus {
     text-align: center;
 }
 .guide-box {
-    background-color: #2c2c2e;
+    background-color: #2c2c2e; /* Mantido escuro */
     border: none;
     box-shadow: none;
 }
@@ -247,7 +307,7 @@ input[type="text"]:focus {
     gap: 10px;
     justify-content: center;
 }
-.guide-box h3 .fas { /* Estilo para o ícone dentro do h3 do modo guia */
+.guide-box h3 .fas {
     font-size: 1.4rem;
 }
 

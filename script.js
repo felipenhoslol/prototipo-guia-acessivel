@@ -53,7 +53,37 @@ function submitReport() {
     showScreen('screen-map');
 }
 
-// Inicializa mostrando a tela de perfil
+// --- Funções de Tema Escuro ---
+function applyTheme(isDark) {
+    document.body.classList.toggle('dark-theme', isDark);
+    const themeToggleIcon = document.querySelector('#theme-toggle-button i');
+    if (isDark) {
+        themeToggleIcon.classList.remove('fa-moon');
+        themeToggleIcon.classList.add('fa-sun');
+    } else {
+        themeToggleIcon.classList.remove('fa-sun');
+        themeToggleIcon.classList.add('fa-moon');
+    }
+}
+
+function toggleTheme() {
+    const isDark = document.body.classList.contains('dark-theme');
+    applyTheme(!isDark);
+    localStorage.setItem('dark-theme', !isDark); // Salva a preferência
+}
+
+// Inicializa mostrando a tela de perfil e carregando o tema
 document.addEventListener('DOMContentLoaded', () => {
     showScreen('screen-profile');
+
+    // Carregar preferência de tema do localStorage
+    const savedTheme = localStorage.getItem('dark-theme');
+    if (savedTheme === 'true') {
+        applyTheme(true);
+    } else {
+        applyTheme(false); // Garante que o ícone inicial esteja correto
+    }
+
+    // Adicionar listener ao botão de tema
+    document.getElementById('theme-toggle-button').addEventListener('click', toggleTheme);
 });
